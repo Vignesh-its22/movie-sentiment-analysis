@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CineRead — Movie Review Sentiment Analyser</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- ── Header ─────────────────────────────────────────────────────────── -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="logo">
+        <span class="logo-icon">🎬</span>
+        <span class="logo-text">CineRead</span>
+      </div>
+      <p class="header-sub">N-gram Sentiment Analyser</p>
+    </div>
+  </header>
+
+  <!-- ── Hero ───────────────────────────────────────────────────────────── -->
+  <section class="hero">
+    <div class="hero-inner">
+      <h1 class="hero-title">What does the<br /><em>audience</em> really feel?</h1>
+      <p class="hero-desc">
+        Paste any movie review below. The model uses N-gram (Unigram + Bigram)
+        TF-IDF features and Logistic Regression to classify sentiment as
+        <strong>Positive</strong> or <strong>Negative</strong>.
+      </p>
+    </div>
+  </section>
+
+  <!-- ── Main App ───────────────────────────────────────────────────────── -->
+  <main class="app-container">
+
+    <!-- Input Card -->
+    <div class="card input-card">
+      <label class="input-label" for="reviewInput">Paste your movie review</label>
+      <textarea
+        id="reviewInput"
+        class="review-textarea"
+        placeholder="e.g. The cinematography was breathtaking and the performances were outstanding..."
+        rows="7"
+        spellcheck="true"
+      ></textarea>
+      <div class="input-footer">
+        <span class="word-count" id="wordCount">0 words</span>
+        <div class="input-actions">
+          <button class="btn btn-ghost" id="clearBtn">Clear</button>
+          <button class="btn btn-primary" id="analyseBtn">
+            <span class="btn-text">Analyse Sentiment</span>
+            <span class="btn-loader" aria-hidden="true"></span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Example Reviews -->
+    <div class="examples-row">
+      <span class="examples-label">Try an example:</span>
+      <button class="chip" data-example="positive">Positive review</button>
+      <button class="chip" data-example="negative">Negative review</button>
+      <button class="chip" data-example="mixed">Mixed review</button>
+    </div>
+
+    <!-- Result Card (hidden until prediction) -->
+    <div class="card result-card" id="resultCard" aria-live="polite">
+
+      <div class="result-header">
+        <div class="verdict-badge" id="verdictBadge">
+          <span class="verdict-emoji" id="verdictEmoji">😊</span>
+          <span class="verdict-text" id="verdictText">Positive</span>
+        </div>
+        <div class="confidence-block">
+          <span class="confidence-num" id="confidenceNum">0%</span>
+          <span class="confidence-label">confidence</span>
+        </div>
+      </div>
+
+      <!-- Confidence Bar -->
+      <div class="confidence-bar-wrap">
+        <div class="confidence-bar-track">
+          <div class="confidence-bar-fill" id="confidenceBar" style="width:0%"></div>
+        </div>
+        <div class="bar-labels">
+          <span>Negative</span>
+          <span>Positive</span>
+        </div>
+      </div>
+
+      <!-- N-gram Signal Words -->
+      <div class="ngram-section">
+        <div class="ngram-col positive-col">
+          <h3 class="ngram-title">Positive signals</h3>
+          <ul class="ngram-list" id="positiveTerms"></ul>
+        </div>
+        <div class="ngram-col negative-col">
+          <h3 class="ngram-title">Negative signals</h3>
+          <ul class="ngram-list" id="negativeTerms"></ul>
+        </div>
+      </div>
+
+      <p class="result-meta" id="resultMeta"></p>
+    </div>
+
+    <!-- Error Card -->
+    <div class="card error-card" id="errorCard">
+      <span class="error-icon">⚠️</span>
+      <p class="error-msg" id="errorMsg">Something went wrong.</p>
+    </div>
+
+  </main>
+
+  <!-- ── How It Works ───────────────────────────────────────────────────── -->
+  <section class="how-section">
+    <div class="how-inner">
+      <h2 class="how-title">How the model works</h2>
+      <div class="how-steps">
+        <div class="how-step">
+          <div class="step-num">1</div>
+          <h3>Text Preprocessing</h3>
+          <p>HTML tags removed, lowercased, punctuation stripped, stopwords filtered, and Porter stemming applied.</p>
+        </div>
+        <div class="how-step">
+          <div class="step-num">2</div>
+          <h3>N-gram Extraction</h3>
+          <p>Unigram and Bigram TF-IDF vectorisation across a 50,000-feature vocabulary captures word-pair context.</p>
+        </div>
+        <div class="how-step">
+          <div class="step-num">3</div>
+          <h3>Classification</h3>
+          <p>Logistic Regression trained on 40,000 IMDb reviews predicts positive or negative sentiment with probability scores.</p>
+        </div>
+        <div class="how-step">
+          <div class="step-num">4</div>
+          <h3>Signal Extraction</h3>
+          <p>Top N-gram coefficients from your review are surfaced so you can see exactly which phrases drove the prediction.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Footer ─────────────────────────────────────────────────────────── -->
+  <footer class="site-footer">
+    <p>CineRead · Movie Sentiment Analysis · NLP College Project</p>
+    <p class="footer-stack">Python · NLTK · scikit-learn · Flask · N-gram TF-IDF</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
